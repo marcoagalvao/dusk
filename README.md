@@ -1,21 +1,38 @@
 # Dusk
 
-Um gerenciador pessoal para saber **o que fazer**, **onde cada tarefa parou** e **qual é o próximo passo**.
+A personal task manager that answers three questions: **what to do**, **where each task stopped** and **what the next step is**.
 
-O Dusk substitui o bloco de notas no acompanhamento diário de trabalhos e pendências. Criar uma tarefa continua tão rápido quanto escrever uma linha, mas cada tarefa ganha status, quem você está aguardando, próxima ação, data para revisar e um histórico que se monta sozinho.
+Dusk replaces the notepad for tracking daily work and pending items. Creating a task is still as fast as writing a line, but each task gets a status, who you are waiting on, a next action, a review date and a history that builds itself.
 
-Interface em pt-BR, tema escuro **Pastel Dusk**, para desktop e celular. Os dados ficam no Supabase, com fila local para funcionar sem conexão.
+**Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Zustand · Supabase · Zod · Vitest**
 
-## Principais funcionalidades
+**Live app:** [dusk-sand.vercel.app](https://dusk-sand.vercel.app) (personal tool, sign-in required)
 
-- **Painel do dia:** situação em uma frase, o que fazer hoje, mapa de urgência, calendário de duas semanas e relatórios de semana, quinzena e mês.
-- **Criação rápida:** tecla `N`, título e Enter.
-- **Andamento estruturado:** status, o que foi feito, aguardando quem, próxima ação e revisão, com histórico automático.
-- **Lista e Kanban**, busca, filtros e ordenação inteligente.
-- **Projetos, subtarefas, foco de hoje e arquivo.**
-- **Sincronização entre dispositivos** e backup em JSON.
+![Dusk sign-in screen](docs/assets/sign-in.webp)
 
-## Começando
+> The interface is in Brazilian Portuguese, with the **Pastel Dusk** dark theme, for desktop and mobile. Data lives in Supabase, with a local queue so the app keeps working offline.
+
+## Main features
+
+- **Daily dashboard:** the situation in one sentence, what to do today, an urgency map, a two-week calendar and weekly, biweekly and monthly reports.
+- **Quick capture:** press `N`, type a title and hit Enter.
+- **Structured progress:** status, what was done, who you are waiting on, next action and review date, with automatic history.
+- **List and Kanban views** (drag and drop with dnd-kit), search, filters and smart sorting.
+- **Projects, subtasks, today's focus and archive.**
+- **Sync across devices**, push notifications and JSON backup.
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| UI | Tailwind CSS 4, Radix UI, lucide-react, dnd-kit |
+| State and validation | Zustand, Zod, date-fns |
+| Data | Supabase (Postgres + auth), offline queue |
+| Quality | ESLint, TypeScript strict checks, Vitest |
+| Deploy | Vercel, Web Push |
+
+## Getting started
 
 ```bash
 npm install
@@ -25,28 +42,32 @@ npm install
 cp .env.example .env.local
 ```
 
-Preencha `.env.local` com a URL e a chave publishable do Supabase.
+Fill `.env.local` with your Supabase URL and publishable key.
 
 ```bash
 npm run dev
 ```
 
-| Comando | O que faz |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build de produção |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | TypeScript |
-| `npm test` | Testes (Vitest) |
+| `npm test` | Tests (Vitest) |
 
-## Documentação
+## Documentation
 
-Comece por [`AGENTS.md`](AGENTS.md), que indica onde está cada informação e as regras para manter os documentos em dia.
+The project docs are in Portuguese. Start with [`AGENTS.md`](AGENTS.md), which maps where each piece of information lives and the rules for keeping the docs current.
 
-- [`docs/FEATURES.md`](docs/FEATURES.md): o que o app faz hoje
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): como funciona por dentro
-- [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md): dados e banco
-- [`docs/DASHBOARD.md`](docs/DASHBOARD.md): painel, métricas e ideias
-- [`docs/SETUP.md`](docs/SETUP.md): configuração, Supabase e Vercel
-- [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md): decisões técnicas
-- [`CHANGELOG.md`](CHANGELOG.md): o que mudou e quando
+- [`docs/FEATURES.md`](docs/FEATURES.md): what the app does today
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how it works inside
+- [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md): data and database
+- [`docs/DASHBOARD.md`](docs/DASHBOARD.md): dashboard, metrics and ideas
+- [`docs/SETUP.md`](docs/SETUP.md): configuration, Supabase and Vercel
+- [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md): technical decisions
+- [`CHANGELOG.md`](CHANGELOG.md): what changed and when
+
+## Author
+
+Built by **Marco Galvão**. [Portfolio](https://www.marcogalvao.com.br/en) · [LinkedIn](https://www.linkedin.com/in/marcoagalvao/)
